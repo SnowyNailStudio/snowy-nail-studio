@@ -303,7 +303,7 @@ async function applyAvailabilityFilter() {
   // If availability data hasn't loaded yet, try to load it first.
   if (!state) {
     try {
-      await loadAvailability('availability-grid', { days: 60, autoScroll: false });
+      await loadAvailability('availability-grid', { days: 14, autoScroll: false });
       state = window.__SNOWY_AVAILABILITY;
     } catch (e) {
       console.warn('applyAvailabilityFilter: availability not ready', e);
@@ -329,7 +329,7 @@ async function resetAvailabilityFilter() {
   let state = window.__SNOWY_AVAILABILITY;
   if (!state) {
     try {
-      await loadAvailability('availability-grid', { days: 60, autoScroll: false });
+      await loadAvailability('availability-grid', { days: 14, autoScroll: false });
       state = window.__SNOWY_AVAILABILITY;
     } catch (e) {
       console.warn('resetAvailabilityFilter: availability not ready', e);
@@ -493,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const toISODate = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
       const minDate = toISODate(today);
       const maxDateObj = new Date(today.getTime());
-      maxDateObj.setDate(maxDateObj.getDate() + 365);
+      maxDateObj.setDate(maxDateObj.getDate() + 14);
       const maxDate = toISODate(maxDateObj);
       start.min = minDate;
       end.min = minDate;
